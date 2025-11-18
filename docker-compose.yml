@@ -33,7 +33,24 @@ services:
     networks:
       - dolibarr_net
     restart: unless-stopped
+  sonarqube:
+    image: sonarqube:community
+    environment:
+      - ES_JAVA_OPTS=${ES_JAVA_OPTS}
+    ports:
+      - "${SONARQUBE_PORT_HOST:-9000}:9000"
 
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "${PROMETHEUS_PORT_HOST:-9090}:9090"
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "${GRAFANA_PORT_HOST:-3000}:3000"
 volumes:
   db_data:
   dolibarr_data:
@@ -41,3 +58,5 @@ volumes:
 networks:
   dolibarr_net:
     driver: bridge
+
+    

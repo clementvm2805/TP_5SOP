@@ -1,0 +1,7 @@
+rules:
+- id: python-bad-assert
+patterns:
+- pattern: assert $X
+message: "Ne pas mettre de assert"
+languages: [python]
+severity: WARNING
