@@ -29,7 +29,7 @@ services:
     depends_on:
       - db
     volumes:
-      - dolibarr_data:/var/www/html/dolibarr/documents
+      - dolibarr_data:/var/www/html/documents
     networks:
       - dolibarr_net
     restart: unless-stopped
