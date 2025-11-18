@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:11
+    container_name: dolibarr_db
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - dolibarr_net
+    restart: unless-stopped
+
+  dolibarr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dolibarr_app
+    env_file:
+      - .env
+    ports:
+      - "${DOLI_PORT}:80"
+    depends_on:
+      - db
+    volumes:
+      - dolibarr_data:/var/www/html/dolibarr/documents
+    networks:
+      - dolibarr_net
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  dolibarr_data:
+
+networks:
+  dolibarr_net:
+    driver: bridge
